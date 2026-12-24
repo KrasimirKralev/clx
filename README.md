@@ -33,28 +33,28 @@ work plan.
 You need Linux, Python 3 and [Claude Code](https://claude.com/claude-code), logged in at least once.
 
 ```bash
-curl -fsSL https://github.com/KrasimirKralev/clx/releases/latest/download/clx.tar.gz | tar xz
-./clx/install.sh              # add --alias to make a plain `claude` go through clx
+curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/v1.0.1/clx.tar.gz &&
+curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/v1.0.1/clx.tar.gz.sha256 &&
+sha256sum -c clx.tar.gz.sha256 && tar xzf clx.tar.gz && ./clx/install.sh
 ```
+
+Check the [releases page](https://github.com/KrasimirKralev/clx/releases) for a newer version.
+Add `--alias` after `install.sh` to make a plain `claude` go through clx.
 
 The installer copies `clx`, `clx-move` and `cm-login` to `~/.local/bin` (put it on your `PATH`),
 adds a hook to `~/.claude/settings.json` (backed up first) and links your shared settings into any
 `~/.claude-*` account dirs you already have.
 
 <details>
-<summary>Check the download first, or install from source</summary>
+<summary>Install from source, or update</summary>
 
 ```bash
-# with the published checksum
-curl -fsSLO https://github.com/KrasimirKralev/clx/releases/latest/download/clx.tar.gz
-curl -fsSLO https://github.com/KrasimirKralev/clx/releases/latest/download/clx.tar.gz.sha256
-sha256sum -c clx.tar.gz.sha256 && tar xzf clx.tar.gz && ./clx/install.sh
-
 # from source
 git clone https://github.com/KrasimirKralev/clx && ./clx/install.sh
 ```
 
-To update, run the install again. A replaced program is kept beside the new one as `*.bak-<date>`.
+To update, run the install lines above with the newer version number in both addresses. A replaced
+program is kept beside the new one as `*.bak-<date>`.
 
 </details>
 

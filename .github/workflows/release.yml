@@ -1,6 +1,7 @@
 name: release
 
 # Push a tag like v1.0.1 to publish clx.tar.gz. The tag must match CLX_VERSION in clx.
+# Raise the version in the README's install block too.
 on:
   push:
     tags: [ 'v*' ]
@@ -16,10 +17,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: The tag matches CLX_VERSION
+      - name: The tag and the README's install block match CLX_VERSION
         run: |
           v=$(sed -n 's/^CLX_VERSION = "\(.*\)"$/\1/p' clx)
           [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME but CLX_VERSION is $v"; exit 1; }
+          for file in clx.tar.gz clx.tar.gz.sha256; do
+            grep -qF "releases/download/v$v/$file &&" README.md || { echo "README.md installs another version than $v ($file)"; exit 1; }
+          done
 
       - name: Tests
         run: |
@@ -59,6 +63,7 @@ jobs:
           body: |
             Install or update (Linux):
             ```
-            curl -fsSL https://github.com/KrasimirKralev/clx/releases/latest/download/clx.tar.gz | tar xz
-            ./clx/install.sh
+            curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/${{ github.ref_name }}/clx.tar.gz &&
+            curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/${{ github.ref_name }}/clx.tar.gz.sha256 &&
+            sha256sum -c clx.tar.gz.sha256 && tar xzf clx.tar.gz && ./clx/install.sh
             ```
