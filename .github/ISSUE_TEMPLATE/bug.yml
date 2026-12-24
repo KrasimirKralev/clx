@@ -1,0 +1,22 @@
+name: Bug report
+description: Something clx does wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove e-mail addresses from anything you paste. Never paste `.credentials.json` or a token.
+  - type: textarea
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "`clx --status` and the last lines of `~/.claude/clx-handoff.log`"
+      render: text
+  - type: input
+    attributes:
+      label: clx version, Claude Code version, Linux distribution
+      description: The `CLX_VERSION` line near the top of `~/.local/bin/clx`, and `claude --version`.
+    validations:
+      required: true
