@@ -17,7 +17,10 @@ You'll get an answer within a week. Fixes are released as a new tag, with a note
 
 - **Network:** only `GET https://api.anthropic.com/api/oauth/usage`, with each account's own token. clx never refreshes or sends a token anywhere else.
 - **Files:**
-  - `~/.claude/cc.json`, `cc-usage-cache.json`, `active-account.json` and `clx-handoff.log`
+  - `~/.claude/cc.json`, `cc-usage-cache.json`, `cc-usage.lock`, `active-account.json`,
+    `clx-handoff.log` and `.cc-handoff-post-tool.*.stamp` (when the hook runs outside a clx session)
+  - backups beside what it replaces: `*.pre-clx`, `settings.json.bak-clx-<date>`,
+    `.bashrc.bak-clx-<date>` and `~/.local/bin/*.bak-<date>`
   - `~/.claude.json`: when a session ends, folders it added are copied back
   - the account dirs `~/.claude-*`: it adds symlinks and its own `.claude.json` keys, and keeps `.credentials.json.prev`, the login a heal replaced (0600)
   - `~/.clx-sessions/<pid>`: one dir per running session
