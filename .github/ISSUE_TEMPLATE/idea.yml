@@ -1,0 +1,10 @@
+name: Idea
+description: Something clx should do
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What you want to do
+      description: The situation first, then what you would like clx to do in it.
+    validations:
+      required: true

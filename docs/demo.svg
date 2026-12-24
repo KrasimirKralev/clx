@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="352" viewBox="0 0 900 352" role="img" aria-labelledby="t d">
-  <title id="t">clx --status and a mid-session account switch</title>
-  <desc id="d">clx lists three Claude Code accounts with their 5-hour and 7-day usage, picks the one with the most room, and later prints a line saying the running session moved from Work to Personal.</desc>
+  <title id="t">clx --status, a launch and a mid-session account move</title>
+  <desc id="d">clx lists three Claude Code accounts with their 5-hour and 7-day usage, starts on the one with room, and the hand-off log later shows the running session moving from Personal to Side.</desc>
   <style>
     .term { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; fill: #c9d1d9; white-space: pre; }
     .dim { fill: #8b949e; }
@@ -22,14 +22,15 @@
   <g class="term" xml:space="preserve">
     <text x="20" y="58"><tspan class="prompt">$</tspan> <tspan class="cmd">clx --status</tspan></text>
     <text x="20" y="80" class="dim">   ACCOUNT   EMAIL             5H   7D   RESET-IN  CACHE  STATUS</text>
-    <text x="20" y="100">   Personal  you@home.example  <tspan class="ok">12%</tspan>  <tspan class="ok">34%</tspan>  -         51s    ok</text>
-    <text x="20" y="120">   Side      you@side.example  <tspan class="ok">0%</tspan>   <tspan class="warn">78%</tspan>  -         71s    ok</text>
-    <text x="20" y="140">P  Work      you@work.example  <tspan class="bad">93%</tspan>  <tspan class="warn">61%</tspan>  -         41s    ok</text>
+    <text x="20" y="100">   Personal  you@home.example  <tspan class="ok">12%</tspan>  <tspan class="ok">34%</tspan>  2h        40s    ok</text>
+    <text x="20" y="120">   Side      you@side.example  <tspan class="ok">0%</tspan>   <tspan class="warn">78%</tspan>  2h        40s    ok</text>
+    <text x="20" y="140">P  Work      you@work.example  <tspan class="bad">93%</tspan>  <tspan class="warn">61%</tspan>  2h        40s    ok</text>
     <text x="20" y="168">threshold 90%  |  would launch: <tspan class="ok">Personal</tspan> (Work 5h 93% ≥ 90)  |  next: Side (worst 7d 78%)</text>
-    <text x="20" y="200"><tspan class="prompt">$</tspan> <tspan class="cmd">clx</tspan>                    <tspan class="note"># Claude Code starts on Personal</tspan></text>
-    <text x="20" y="232" class="note">  … two hours of work later, Personal reaches 90% in the middle of a task …</text>
-    <text x="20" y="264" class="move">[clx] this session moved from Personal (5h 91%) to Side (worst 7d 78%);</text>
-    <text x="20" y="284" class="move">      nothing to do, continue normally.</text>
-    <text x="20" y="316" class="note">  same process, same conversation, subagents still running: only the account changed</text>
+    <text x="20" y="200"><tspan class="prompt">$</tspan> <tspan class="cmd">clx</tspan></text>
+    <text x="20" y="220" class="move">clx → Personal (Work 5h 93% ≥ 90)</text>
+    <text x="20" y="248" class="note">  … later, in the middle of a task, Personal reaches 90% and clx moves the running session …</text>
+    <text x="20" y="276"><tspan class="prompt">$</tspan> <tspan class="cmd">tail -n1 ~/.claude/clx-handoff.log</tspan></text>
+    <text x="20" y="296" class="move">2026-12-24T13:40:53  904920  Personal (5h 91%) -> Side (worst 7d 78%)  prompt</text>
+    <text x="20" y="328" class="note">  same process, same conversation: only the account changed</text>
   </g>
 </svg>
