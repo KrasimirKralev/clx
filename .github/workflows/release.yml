@@ -21,7 +21,9 @@ jobs:
         run: |
           v=$(sed -n 's/^CLX_VERSION = "\(.*\)"$/\1/p' clx)
           [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME but CLX_VERSION is $v"; exit 1; }
-          grep -q "releases/download/v$v/clx.tar.gz" README.md || { echo "README.md installs another version than $v"; exit 1; }
+          for file in clx.tar.gz clx.tar.gz.sha256; do
+            grep -qF "releases/download/v$v/$file &&" README.md || { echo "README.md installs another version than $v ($file)"; exit 1; }
+          done
 
       - name: Tests
         run: |
@@ -61,7 +63,7 @@ jobs:
           body: |
             Install or update (Linux):
             ```
-            curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/${{ github.ref_name }}/clx.tar.gz
-            curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/${{ github.ref_name }}/clx.tar.gz.sha256
+            curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/${{ github.ref_name }}/clx.tar.gz &&
+            curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/${{ github.ref_name }}/clx.tar.gz.sha256 &&
             sha256sum -c clx.tar.gz.sha256 && tar xzf clx.tar.gz && ./clx/install.sh
             ```

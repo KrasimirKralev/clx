@@ -33,8 +33,8 @@ work plan.
 You need Linux, Python 3 and [Claude Code](https://claude.com/claude-code), logged in at least once.
 
 ```bash
-curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/v1.0.1/clx.tar.gz
-curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/v1.0.1/clx.tar.gz.sha256
+curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/v1.0.1/clx.tar.gz &&
+curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/v1.0.1/clx.tar.gz.sha256 &&
 sha256sum -c clx.tar.gz.sha256 && tar xzf clx.tar.gz && ./clx/install.sh
 ```
 
