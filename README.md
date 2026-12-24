@@ -38,8 +38,8 @@ curl -fsSLO https://github.com/KrasimirKralev/clx/releases/download/v1.0.1/clx.t
 sha256sum -c clx.tar.gz.sha256 && tar xzf clx.tar.gz && ./clx/install.sh
 ```
 
-This installs version 1.0.1; the [releases page](https://github.com/KrasimirKralev/clx/releases) lists
-newer ones. Add `--alias` after `install.sh` to make a plain `claude` go through clx.
+Check the [releases page](https://github.com/KrasimirKralev/clx/releases) for a newer version.
+Add `--alias` after `install.sh` to make a plain `claude` go through clx.
 
 The installer copies `clx`, `clx-move` and `cm-login` to `~/.local/bin` (put it on your `PATH`),
 adds a hook to `~/.claude/settings.json` (backed up first) and links your shared settings into any
