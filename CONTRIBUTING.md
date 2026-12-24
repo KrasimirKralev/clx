@@ -10,7 +10,7 @@ Bug reports and small, focused pull requests are welcome.
 
 ## Run the tests
 
-Python 3 and bash only. The tests use a throw-away `HOME`, fake tokens and no network:
+Python 3, bash and `script` (from util-linux, for `test-install.sh`). The tests use a throw-away `HOME`, fake tokens and no network:
 
 ```bash
 python3 test/test-dead-auth.py   # a dead login is never a launch choice or a hand-off target

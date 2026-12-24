@@ -222,7 +222,7 @@ delete those by hand if you want them gone. No longer have the folder? Download 
 
 ## Contributing
 
-Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to run the tests:
+Issues and pull requests are welcome. [CONTRIBUTING.md](https://github.com/KrasimirKralev/clx/blob/main/CONTRIBUTING.md) says how to run the tests:
 they use a throw-away `HOME`, fake tokens and no network.
 
 ## License
